@@ -6,7 +6,6 @@ build/
 *.png
 !docs/**/*.png
 .vscode/
-test12.20/
 test/
 practice/
 shuoming.md

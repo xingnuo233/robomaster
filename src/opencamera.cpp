@@ -1,0 +1,33 @@
+#include<iostream>
+#include<opencv2/opencv.hpp>
+int main()
+{
+    int width=0;
+    int height=0;
+    std::cout<<"请输入摄像头分辨率宽度和高度"<<std::endl;
+    std::cin>>width>>height;
+    std::string Gpip="libcamerasrc ! video/x-raw,width,height,format=NV12 ! " "videoconvert ! video/x-raw,format=BGR !" 
+    "appsink drop=1 max-buffer=1 sync=0";
+    cv::VideoCapture cap(Gpip,cv::CAP_GSTREAMER);
+    if(!cap.isOpened())
+    {
+        std::cout << "打开失败" << std::endl;
+        return -1;
+    }
+    cv::Mat a;
+    while (true)
+    {
+        cap>>a;
+        if(a.empty())
+        {
+            std::cout<<"读取失败"<<std::endl;
+            break;
+        }
+        cv::imshow("camera",a);
+        if(cv::waitKey(1)==27)
+        {
+            break;
+        }
+    }
+
+}

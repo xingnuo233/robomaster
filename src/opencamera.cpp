@@ -24,6 +24,18 @@ int main()
             break;
         }
         cv::imshow("camera",a);
+        
+        
+        cv::Mat frame;
+        cv::Mat gray;
+        cap.read(frame);
+        cv::cvtColor(frame, gray, cv::COLOR_BGR2GRAY);
+        cv::imshow("gray",gray);
+
+
+        cv::Mat erzhihua;
+        cv::threshold(gray,erzhihua,0, 255,cv::THRESH_BINARY | cv::THRESH_OTSU);
+        cv::imshow("erzhihua",erzhihua);
         if(cv::waitKey(1)==27)
         {
             break;

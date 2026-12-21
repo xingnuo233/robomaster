@@ -6,8 +6,8 @@ int main()
     int height=0;
     std::cout<<"请输入摄像头分辨率宽度和高度"<<std::endl;
     std::cin>>width>>height;
-    std::string Gpip="libcamerasrc ! video/x-raw,width,height,format=NV12 ! " "videoconvert ! video/x-raw,format=BGR !" 
-    "appsink drop=1 max-buffer=1 sync=0";
+    std::string Gpip="libcamerasrc ! video/x-raw,width="+std::to_string(width)+",height="+std::to_string(height)+",format=NV12 ! " "videoconvert ! video/x-raw,format=BGR !" 
+    "appsink drop=1 max-buffers=1 sync=0";
     cv::VideoCapture cap(Gpip,cv::CAP_GSTREAMER);
     if(!cap.isOpened())
     {

@@ -15,6 +15,8 @@ int main()
         return -1;
     }
     cv::Mat a;
+    cv::Mat frame;
+    cv::Mat hsv,red_mask1,red_mask2,blue_maske,red_mask;
     while (true)
     {
         cap>>a;
@@ -24,19 +26,27 @@ int main()
             break;
         }
         cv::imshow("camera",a);
-        
-        
-        cv::Mat frame;
-        cv::Mat gray;
-        cap.read(frame);
-        cv::cvtColor(frame, gray, cv::COLOR_BGR2GRAY);
-        cv::imshow("gray",gray);
 
 
-        cv::Mat erzhihua;
-        cv::threshold(gray,erzhihua,0, 255,cv::THRESH_BINARY | cv::THRESH_OTSU);
-        cv::imshow("erzhihua",erzhihua);
-        if(cv::waitKey(1)==27)
+        
+        cv::cvtColor(a, hsv, cv::COLOR_BGR2HSV);
+        cv::inRange(hsv, cv::Scalar(0, 120, 220), cv::Scalar(10, 255, 255), red_mask1);
+        cv::inRange(hsv,cv::Scalar(170, 120, 220), cv::Scalar(180, 255, 255), red_mask2);
+        cv::bitwise_or(red_mask1, red_mask2, red_mask);
+        cv::imshow("red_mask",red_mask);
+        
+        
+        
+        // cv::Mat gray;
+        // cap.read(frame);
+        // cv::cvtColor(frame, gray, cv::COLOR_BGR2GRAY);
+        // cv::imshow("gray",gray);
+
+
+        // cv::Mat erzhihua;
+        // cv::threshold(gray,erzhihua,0, 255,cv::THRESH_BINARY | cv::THRESH_OTSU);
+        // cv::imshow("erzhihua",erzhihua);
+        // if(cv::waitKey(1)==27)
         {
             break;
         }

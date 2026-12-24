@@ -39,9 +39,9 @@ int main()
         cv::subtract(BGR[2], BGR[0], red_gray);
         cv::subtract(BGR[1], BGR[0],  huang_gray);
         cv::bitwise_and(red_gray,huang_gray,gray);
-        cv::threshold(gray,erzhihua,60,255,cv::THRESH_BINARY);
-        // cv::Mat element = cv::getStructuringElement(cv::MORPH_RECT, cv::Size(3, 12));
-        // cv::morphologyEx(erzhihua, erzhihua, cv::MORPH_CLOSE, element);
+        cv::threshold(gray,erzhihua,100,255,cv::THRESH_BINARY);
+        cv::Mat element = cv::getStructuringElement(cv::MORPH_RECT, cv::Size(3, 12));
+        cv::morphologyEx(erzhihua, erzhihua, cv::MORPH_CLOSE, element);
         cv::imshow("red_gray",gray);
         cv::imshow("erzhihua",erzhihua);
 
